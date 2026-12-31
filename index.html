@@ -236,7 +236,19 @@
       .hero-description { margin-top: 20px; font-size: clamp(17px,3vw,20px); }
     }
     @media (max-width: 600px) {
-      .hero-frame .hero { min-height: max(540px, calc(100svh - 16px)) !important; padding-bottom: calc(78px + max(0px, env(safe-area-inset-bottom) - 12px)); }
+      .hero-frame .hero {
+        min-height: max(540px, calc(100svh - 16px)) !important;
+        padding-bottom: calc(78px + max(0px, env(safe-area-inset-bottom) - 12px));
+      }
+      @media (orientation: portrait) {
+        :root { --dock-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
+        .mobile-menu { bottom: var(--dock-bottom); }
+        .hero-frame .hero {
+          /* 8px above the portrait, 12px of photo below the dock. */
+          min-height: calc(100dvh - 8px - var(--dock-bottom) + 12px) !important;
+          padding-bottom: calc(78px + clamp(0px, env(safe-area-inset-bottom, 0px) - 12px, 8px));
+        }
+      }
       .hero h1 { font-size: clamp(56px,min(19vw,10svh),86px); }
       .hero-content { padding: 22px; gap: 22px; }
       .hero-description { max-width: 100%; margin-top: 16px; line-height: 1.34; }
