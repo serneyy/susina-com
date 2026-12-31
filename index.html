@@ -315,9 +315,16 @@
     .null-link:hover, .null-link:focus-visible { color: var(--ink); background: var(--accent); }
     .work-card-logo.matchly-logo { max-width: min(100%, 300px); max-height: 68px; }
     .work-card-subtitle { text-wrap: pretty; margin-top: 16px; max-width: 670px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.28; letter-spacing: -.025em; color: #343431; }
-    .work-card-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-left: 1px solid var(--line); }
-    .work-metric { min-height: 96px; padding: 10px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; }
-    .work-metric:last-child { border-right: 0; }
+    .work-card .work-card-metrics {
+      width: 100%; table-layout: fixed; border-spacing: 0; border-collapse: separate;
+      border: 1px solid var(--line) !important; border-radius: 16px !important;
+      background: #f8f8fa !important; overflow: hidden;
+    }
+    .work-card-metrics td { padding: 0; width: 50%; text-align: center; }
+    .work-card-metrics td + td { border-left: 1px solid var(--line); }
+    .work-card-metrics tr + tr td { border-top: 1px solid var(--line); }
+    .work-metric { min-height: 96px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; }
+    .work-card-metrics .work-metric { border: 0 !important; }
     .work-metric strong { display: block; font-size: clamp(30px, 2.5vw, 42px); line-height: .9; letter-spacing: -.065em; font-weight: 700; white-space: nowrap; }
     .work-metric span { font-size: 9px; line-height: 1.25; letter-spacing: .1em; text-transform: uppercase; color: #555550; font-weight: 700; text-align: center; }
     .work-card-toggle { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; background: transparent; color: inherit; transition: transform .35s ease, background .25s ease, border-color .25s ease; }
@@ -355,7 +362,7 @@
     .startup-email { min-height: 62px; padding: 0 24px; border: 1px solid var(--ink); border-radius: 999px; display: inline-flex; align-items: center; gap: 16px; font-size: clamp(17px, 1.3vw, 21px); letter-spacing: -.02em; transition: background .25s ease, color .25s ease; }
     .startup-email:hover { background: var(--ink); color: #fff; }
     .startup-email svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    @media (max-width: 900px) { .work-card summary { grid-template-columns: 1fr 54px; } .work-card-metrics { grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } .work-card-toggle { grid-column: 2; grid-row: 1; } }
+    @media (max-width: 900px) { .work-card summary { grid-template-columns: 1fr 54px; } .work-card-toggle { grid-column: 2; grid-row: 1; } }
     @media (max-width: 600px) {
       #about { padding-top: 62px !important; padding-bottom: 24px; }
       #about .about-copy h2 { font-size: clamp(31px, 8vw, 44px); line-height: 1.04; }
@@ -383,7 +390,6 @@
       .work-card-logo.matchly-logo { max-width: min(100%, 220px); max-height: 50px; }
       .work-card-subtitle { margin-top: 12px; font-size: 18px; line-height: 1.3; }
       .work-card-toggle { width: 46px; height: 46px; }
-      .work-card-metrics { grid-template-columns: repeat(4, 1fr); gap: 0; padding-top: 18px; }
       .work-metric { min-height: 82px; padding: 6px 5px; }
       .work-metric strong { font-size: 23px; }
       .work-metric span { font-size: 7px; }
@@ -443,7 +449,6 @@
       text-transform: none; text-wrap: pretty; color: rgba(255,255,255,.86);
     }
     .work-card .work-card-detail-label { font-weight: 700; padding-top: 4px; }
-    .work-card .work-card-metrics { border: 0 !important; background: transparent !important; border-radius: 0 !important; }
     .work-card .work-metric { min-height: 84px !important; padding: 12px 6px !important; }
     .work-card .work-metric span { text-transform: none; font-weight: 500 !important; letter-spacing: -.01em !important; font-size: 12px !important; }
     .work-card .work-metric strong { letter-spacing: -.055em !important; }
@@ -569,7 +574,14 @@
           </div>
         </div>
       </details>
-      <details class="work-card interactive" data-project="teenwear"><summary><div class="work-card-main"><img class="work-card-logo" src="https://cdn.shopify.com/s/files/1/0685/9060/0494/files/logo_black_886d148a-0ee2-4a8b-a33e-4cbe09109651.png?v=1786107916" alt="Teenwear" /><p class="work-card-subtitle">A Gen Z fashion brand I founded at 18 and grew to reach customers in <strong>dozens of countries.</strong></p></div><div class="work-card-metrics" aria-label="Teenwear 2025 metrics"><div class="work-metric"><strong>€431K</strong><span>2025 revenue</span></div><div class="work-metric"><strong>€31K</strong><span>Net profit</span></div><div class="work-metric"><strong>7.2%</strong><span>Net margin</span></div><div class="work-metric"><strong>107%</strong><span>YoY growth</span></div></div><span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span></summary><div class="work-card-detail"><span class="work-card-detail-label">The story</span><div class="project-story"><p>I founded Teenwear on <strong>13 December 2022</strong>. I was 18 and wanted to see how far I could take my own online store.</p><p>In our first full year, we generated <strong>€93,000</strong> in revenue. We passed €200,000 in 2024 and reached <strong>€431,000 in 2025.</strong></p><p>Over four years, we built our own quality control and logistics processes, a mobile app and software for our team.</p><p>In late 2026, I decided to close Teenwear. Rising product, shipping and import costs had gradually changed the economics of the business.</p><p><strong>Teenwear taught me more about business than anything else.</strong> I learned how to build a company, manage its growth and eventually recognise when it was time to move on.</p></div></div></details>
+      <details class="work-card interactive" data-project="teenwear"><summary><div class="work-card-main"><img class="work-card-logo" src="https://cdn.shopify.com/s/files/1/0685/9060/0494/files/logo_black_886d148a-0ee2-4a8b-a33e-4cbe09109651.png?v=1786107916" alt="Teenwear" /><p class="work-card-subtitle">A Gen Z fashion brand I founded at 18 and grew to reach customers in <strong>dozens of countries.</strong></p></div>
+        <table class="work-card-metrics" aria-label="Teenwear 2025">
+          <tbody>
+            <tr><td><div class="work-metric"><strong>€431K</strong><span>2025 revenue</span></div></td><td><div class="work-metric"><strong>€31K</strong><span>Net profit</span></div></td></tr>
+            <tr><td><div class="work-metric"><strong>7.2%</strong><span>Net margin</span></div></td><td><div class="work-metric"><strong>107%</strong><span>YoY growth</span></div></td></tr>
+          </tbody>
+        </table>
+        <span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span></summary><div class="work-card-detail"><span class="work-card-detail-label">The story</span><div class="project-story"><p>I founded Teenwear on <strong>13 December 2022</strong>. I was 18 and wanted to see how far I could take my own online store.</p><p>In our first full year, we generated <strong>€93,000</strong> in revenue. We passed €200,000 in 2024 and reached <strong>€431,000 in 2025.</strong></p><p>Over four years, we built our own quality control and logistics processes, a mobile app and software for our team.</p><p>In late 2026, I decided to close Teenwear. Rising product, shipping and import costs had gradually changed the economics of the business.</p><p><strong>Teenwear taught me more about business than anything else.</strong> I learned how to build a company, manage its growth and eventually recognise when it was time to move on.</p></div></div></details>
       <details class="work-card interactive" data-project="sizoo"><summary><div class="work-card-main"><h3>Sizoo AI</h3><p class="work-card-subtitle">A sizing assistant that used <strong>real data from customer returns</strong> to recommend clothing sizes.</p></div><div></div><span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span></summary><div class="work-card-detail"><span class="work-card-detail-label">How it works</span><div class="project-story"><p>Getting the size wrong was one of the most common problems we saw at Teenwear. That’s why I built Sizoo.</p><p>Customers entered their height, weight and preferred fit. The assistant then recommended a size.</p><p>We connected Sizoo to our returns system so we could refine its recommendations based on <strong>customers’ actual experiences.</strong></p></div></div></details>
       <details class="work-card interactive" data-project="tryon"><summary><div class="work-card-main"><h3>AI Try-on</h3><p class="work-card-subtitle">A virtual fitting room that let customers try on clothes <strong>using their own photos.</strong></p></div><div></div><span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span></summary><div class="work-card-detail"><span class="work-card-detail-label">How it works</span><div class="project-story"><p>When you shop online, you can see how clothes look on a model. It’s much harder to picture how they’ll look on you.</p><p>That’s why we built <strong>AI Try-on</strong> in-house at Teenwear. Customers could upload a photo, choose an item and see an AI-generated preview of themselves wearing it.</p></div></div></details>
       <article class="work-card work-card-simple matchly"><div class="work-card-main"><img class="work-card-logo matchly-logo" src="https://cdn.shopify.com/s/files/1/0685/9060/0494/files/16051290-e670-44ed-a4e2-4260566c9065.png?v=1786107933" alt="Matchly" /></div><span class="status-pill">In progress</span></article>
