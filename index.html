@@ -59,9 +59,9 @@
       --pad-glass: 5px;
       --selected: 0;
       --glint: 21%;
-      --tint: rgba(253,253,255,.62);
-      --lens: rgba(171,86,255,.23);
-      --selected-ink: #6214ac;
+      --tint: rgba(249,249,255,.55);
+      --lens: rgba(171,93,255,.28);
+      --selected-ink: #510e96;
       position: fixed;
       z-index: 1200;
       left: 50%;
@@ -71,25 +71,22 @@
       align-items: center;
       gap: 0;
       padding: var(--pad-glass);
-      border: 1px solid rgba(255,255,255,.52);
+      border: 1px solid rgba(255,255,255,.72);
       border-radius: 999px;
       color: #14131a;
       background-color: var(--tint);
-      background-image: linear-gradient(165deg,rgba(255,255,255,.21),transparent 42%,rgba(255,255,255,.06));
-      -webkit-backdrop-filter: blur(19px) saturate(185%) contrast(1.06);
-      backdrop-filter: blur(19px) saturate(185%) contrast(1.06);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.76), inset 0 -1px 2px rgba(24,16,44,.12),
-                  0 0 0 .5px rgba(17,12,39,.12), 0 4px 10px rgba(24,16,44,.08), 0 14px 36px rgba(24,16,44,.12);
-      transition: background-color .18s ease, color .18s ease;
+      background-image:
+        radial-gradient(ellipse 32% 75% at var(--glint) -14%, rgba(255,255,255,.94), transparent 86%),
+        radial-gradient(ellipse 46% 92% at calc(100% - var(--glint)) 123%, rgba(255,255,255,.8), transparent 75%),
+        linear-gradient(175deg, rgba(255,255,255,.33), rgba(255,255,255,.05) 48%, rgba(222,224,255,.14) 76%, rgba(255,255,255,.34));
+      -webkit-backdrop-filter: blur(14px) saturate(205%) contrast(.76) brightness(1.23);
+      backdrop-filter: blur(14px) saturate(205%) contrast(.76) brightness(1.23);
+      box-shadow:
+        inset 0 1px 1px #fff, inset 0 -1px 1px rgba(255,255,255,.8),
+        inset 3px 0 5px rgba(255,255,255,.65), inset -3px 0 5px rgba(255,255,255,.6),
+        inset 0 -4px 7px rgba(65,58,98,.12), inset 0 3px 7px rgba(125,124,159,.09),
+        0 0 0 .6px rgba(20,18,42,.13), 0 3px 7px rgba(18,15,37,.1), 0 12px 30px rgba(24,16,44,.16);
       -webkit-tap-highlight-color: transparent;
-    }
-    .mobile-menu.on-dark {
-      --tint: rgba(27,26,34,.56);
-      --lens: rgba(171,86,255,.38);
-      --selected-ink: #f4e3ff;
-      color: white;
-      border-color: rgba(255,255,255,.17);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.24), inset 0 -1px 2px rgba(255,255,255,.12), 0 8px 26px rgba(0,0,0,.24);
     }
     /* A single moving lens keeps the selected item aligned with the link slots. */
     .mobile-menu::before {
@@ -101,17 +98,37 @@
       width: var(--slot);
       height: var(--tab-height);
       border-radius: inherit;
-      background: linear-gradient(135deg,rgba(255,255,255,.36),transparent 48%,rgba(196,133,255,.22)), var(--lens);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(116,35,195,.22), 0 1px 4px rgba(60,12,103,.09);
+      background:
+        radial-gradient(ellipse at 34% -18%, #fff, transparent 56%),
+        radial-gradient(ellipse at 78% 116%, rgba(255,255,255,.9), transparent 54%),
+        linear-gradient(140deg, rgba(219,192,255,.54), transparent 60%, rgba(181,113,255,.48)), var(--lens);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,.94), inset 1px 0 2px rgba(255,255,255,.75),
+                  inset 0 -1px 2px rgba(94,16,176,.25), inset 0 -4px 8px rgba(152,72,232,.16),
+                  0 1px 1px rgba(255,255,255,.78), 0 3px 8px rgba(74,25,142,.15);
       transform: translateX(calc(var(--selected) * 100%)) scale(var(--press,1));
-      transition: transform .42s cubic-bezier(.22,1.15,.36,1), background-color .2s;
+      transition: transform .46s cubic-bezier(.24,1.22,.36,1);
+    }
+    @supports (translate: 100% 0) {
+      .mobile-menu::before {
+        translate: calc(var(--selected) * 100%) 0;
+        transform: scale(var(--press,1));
+        transition: translate .46s cubic-bezier(.24,1.22,.36,1), transform .18s ease;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mobile-menu.gliding::before { animation: lens-glide .46s ease-out; }
+      @keyframes lens-glide {
+        0%, 100% { transform: scale(1); }
+        27% { transform: scale(1.22,.9); }
+        62% { transform: scale(.96,1.05); }
+      }
     }
     @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
       .mobile-menu::after {
         content: "";
         position: absolute;
         inset: -1px;
-        padding: 1.5px;
+        padding: 2px;
         border-radius: inherit;
         pointer-events: none;
         background: radial-gradient(ellipse 32% 95% at var(--glint) 0%, #fff, transparent),
@@ -181,11 +198,9 @@
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .mobile-menu { --tint: #fafafe; }
-      .mobile-menu.on-dark { --tint: #25242b; }
     }
     @media (prefers-reduced-transparency: reduce) {
       .mobile-menu { --tint: #fafafe; -webkit-backdrop-filter: none; backdrop-filter: none; }
-      .mobile-menu.on-dark { --tint: #25242b; }
     }
     .cursor { top: -50px; left: -50px; }
     .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
@@ -456,7 +471,7 @@
 <body>
   <div class="cursor" id="cursor"></div>
 
-  <nav class="mobile-menu on-dark" aria-label="Site navigation">
+  <nav class="mobile-menu" aria-label="Site navigation">
     <a href="#top" class="active" aria-current="location" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
     <a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.8 20c.7-4 2.9-6 6.2-6s5.5 2 6.2 6"/></svg></a>
     <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="2"/><path d="M9 6.5V4.7h6v1.8"/><path d="M3.5 11.5h17"/></svg></a>
@@ -687,27 +702,22 @@
 
     const menu = document.querySelector('.mobile-menu');
     const menuLinks = [...menu.querySelectorAll('a')];
-    const darkPanels = [...document.querySelectorAll('.hero, [data-project="pouches"], #podcast')];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    menu.addEventListener('pointermove', (event) => {
+    const lightMenu = (event) => {
       if (reducedMotion.matches) return;
       const rect = menu.getBoundingClientRect();
       menu.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
-    });
+    };
+    menu.addEventListener('pointerdown', lightMenu);
+    menu.addEventListener('pointermove', lightMenu);
     menu.addEventListener('pointerleave', () => menu.style.removeProperty('--glint'));
+    menu.addEventListener('animationend', () => menu.classList.remove('gliding'));
     const sections = ['top','about','projects','podcast','contact'].map((id) => document.getElementById(id)).filter(Boolean);
     const setActiveMenu = () => {
       let current = 'top';
       const marker = window.scrollY + window.innerHeight * .42;
       sections.forEach((section) => { if (section.offsetTop <= marker) current = section.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = 'contact';
-      const dock = menu.getBoundingClientRect();
-      const midpoint = dock.top + dock.height / 2;
-      const dark = darkPanels.some(panel => {
-        const rect = panel.getBoundingClientRect();
-        return rect.top <= midpoint && midpoint < rect.bottom;
-      });
-      menu.classList.toggle('on-dark', dark);
       menuLinks.forEach((link, index) => {
         const active = link.hash === '#' + current;
         if (link.classList.contains('active') === active) return;
@@ -715,6 +725,7 @@
         if (active) {
           link.setAttribute('aria-current', 'location');
           menu.style.setProperty('--selected', index);
+          if (!reducedMotion.matches && CSS.supports('translate', '100% 0')) menu.classList.add('gliding');
         }
         else link.removeAttribute('aria-current');
       });
