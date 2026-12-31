@@ -204,44 +204,114 @@
     }
     .cursor { top: -50px; left: -50px; }
     .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
-    @media (min-width:1101px) and (hover:hover) and (pointer:fine) { .hero-frame { padding-top: 10px; } .hero { min-height: calc(100svh - 20px); } }
     .hero { background-image: url("https://cdn.shopify.com/s/files/1/0685/9060/0494/files/WhatsApp_Image_2026-08-07_at_14.23.36.jpg?v=1786105667") !important; }
-    .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.05) 65%), linear-gradient(0deg, rgba(0,0,0,.71) 0%, rgba(0,0,0,.06) 57%) !important; }
-    .hero-socials { display: none; }
-    .hero-frame .hero { min-height: calc(100svh - 20px) !important; padding-bottom: 84px; }
-    .hero h1 span:first-child { font-size: .45em; line-height: 1.14; letter-spacing: -.05em; margin-bottom: .14em; }
-    .hero h1 span:first-child b { font-weight: 400; }
-    .hero h1 span:last-child { padding-right: .04em; }
-    .hero h1 span:first-child b { padding-bottom: .07em; }
-    .hero-description { text-wrap: pretty; max-width: 27em; color: rgba(255,255,255,.94); }
-    .hero-scroll { color: var(--ink); background: var(--accent); border-color: transparent; }
-    .hero-scroll:hover { background: white; }
-    .hero-meta { align-items: center; flex-direction: row; gap: 10px; }
-    .hero-meta > span { display: none; }
-    .hero-content { gap: clamp(26px,4vw,50px); }
+    .hero-frame { padding: 10px 10px 0; }
+    .hero-frame .hero {
+      min-height: clamp(460px, 69svh, 890px) !important;
+      background-position: center 29%;
+      --inset: clamp(32px, 4.8vw, 84px);
+    }
+    .hero::after { display: none; }
+    .hero::before {
+      background: linear-gradient(90deg, rgba(0,0,0,.68), transparent 67%),
+                  linear-gradient(0deg, rgba(0,0,0,.84), rgba(0,0,0,.05) 66%);
+    }
+    .hero .hero-content { display: block; padding: var(--inset); }
+    .hero .hero-copy { max-width: none; }
+    .hero .hero-title { display: flex; align-items: center; gap: 12px; }
+    .hero h1 {
+      font-size: clamp(64px, 7.7vw, 138px);
+      letter-spacing: -.073em;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .hero h1 b { font-weight: 700; }
+    .hero h1 span { padding-top: .08em; margin-top: -.08em; }
+    .hero h1 em { font-style: normal; font-weight: 400; }
+    .hero-description {
+      margin-top: 14px;
+      max-width: 25em;
+      text-wrap: pretty;
+      color: rgba(255,255,255,.94);
+      line-height: 1.38;
+    }
+    .hero .hero-meta {
+      position: absolute;
+      inset: 30px 32px auto;
+      width: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      text-transform: none;
+    }
+    .hero .hero-location { display: inline-flex !important; align-items: center; gap: 6px; font-size: 14px; letter-spacing: -.01em; font-weight: 500; }
+    .hero-location svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .hero .hero-socials { display: flex; align-items: center; gap: 8px; }
+    .hero .hero-socials a, .hero .hero-scroll {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,.36);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: white;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.18);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: background .22s, color .22s, transform .22s;
+    }
+    .hero .hero-scroll { margin-left: auto; color: var(--ink); background: var(--accent); border: none; }
+    .hero .hero-socials a:hover, .hero .hero-scroll:hover { background: white; color: var(--ink); transform: translateY(-2px); }
+    .hero-socials svg { width: 19px; height: 19px; }
+    .hero-linkedin svg { fill: currentColor; }
+    .hero-email svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     @media (min-width: 601px) {
-      .hero-scroll { width: 58px; height: 58px; }
       #about { padding-bottom: clamp(32px,4vw,68px); }
     }
-    @media (min-width: 901px) {
-      .hero-frame .hero { background-position: center 27%; padding-bottom: 48px; }
-      .hero-content { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
-      .hero-meta { justify-content: flex-end; }
-    }
     @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; }
-      .hero { background-position: 58% 38%; }
-      .hero::before { background: linear-gradient(0deg,rgba(0,0,0,.91),rgba(0,0,0,.57) 33%,rgba(0,0,0,.09) 66%),linear-gradient(90deg,rgba(0,0,0,.34),transparent 80%) !important; }
-      .hero-scroll { margin-left: auto; }
-      .hero-description { margin-top: 20px; font-size: clamp(17px,3vw,20px); }
+      .hero-frame .hero { background-position: 55% 40%; }
+      .hero::before { background: linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.56) 24%,transparent 57%,rgba(0,0,0,.28)); }
+      .hero .hero-title { justify-content: space-between; }
+      .hero h1 { font-size: 10vw; }
+      .hero-description { font-size: 19px; }
     }
     @media (max-width: 600px) {
-      .hero-frame .hero { min-height: max(540px, calc(100svh - 16px)) !important; padding-bottom: calc(78px + max(0px, env(safe-area-inset-bottom) - 12px)); }
-      .hero h1 { font-size: clamp(56px,min(19vw,10svh),86px); }
-      .hero-content { padding: 22px; gap: 22px; }
-      .hero-description { max-width: 100%; margin-top: 16px; line-height: 1.34; }
+      .hero-frame { padding: 8px 8px 0; }
+      .hero-frame .hero {
+        --inset: clamp(17px,5vw,25px);
+        min-height: clamp(344px, calc(100svh - clamp(220px, 60vw, 265px)), 69svh) !important;
+        background-position: 55% 40%;
+      }
+      .hero .hero-content { padding-bottom: calc(var(--inset) + 4px); }
+      .hero .hero-meta { inset: 15px var(--inset) auto; }
+      .hero .hero-location { font-size: 12px; gap: 4px; }
+      .hero .hero-location svg { width: 14px; height: 14px; }
+      .hero .hero-socials { gap: 7px; }
+      .hero .hero-socials a, .hero .hero-scroll { width: 44px; height: 44px; }
+      .hero .hero-scroll { margin: 0; }
+      .hero .hero-title { gap: 4px; }
+      .hero h1 { font-size: 11.6vw; letter-spacing: -.069em; }
+      .hero-description { font-size: clamp(15px,4vw,17px); margin-top: 10px; max-width: 100%; }
     }
-    #about { padding-top: clamp(22px, 3vw, 40px) !important; }
+    @media (min-width: 601px) {
+      #about .about-copy > h2 { font-size: clamp(38px, min(5.5vw,6.45svh), 84px) !important; max-width: 19em !important; }
+    }
+    @media (max-width: 600px) {
+      #about .about-copy > h2 { font-size: clamp(28px, 9.1vw, 46px) !important; }
+      #about { padding-top: 20px !important; }
+    }
+    @media (max-height: 610px) and (max-width: 600px) {
+      .hero .hero-content { padding-bottom: 15px; }
+      .hero-description { margin-top: 6px; font-size: 14.5px; }
+      .hero .hero-meta { top: 10px; }
+      #about .about-copy > h2 { font-size: 8.6vw !important; }
+    }
+    @media (min-width: 601px) {
+      #about { padding-top: clamp(22px, 2.8svh, 40px) !important; }
+    }
     #about .about-layout { display: block; }
     #about .about-copy h2 { max-width: 1280px; margin: 0 auto; font-size: clamp(38px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -.05em; font-weight: 400; text-align: center; }
     .revenue-highlight, .startup-heading strong {
@@ -355,11 +425,6 @@
     @media (max-width: 600px) {
       #about { padding-bottom: 24px; }
       #about .about-copy h2 { font-size: clamp(31px, 8vw, 44px); line-height: 1.04; }
-      .hero-socials { display: flex; align-items: center; gap: 10px; }
-      .hero-linkedin, .hero-email { width: 54px; height: 54px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-      .hero-linkedin svg, .hero-email svg { width: 20px; height: 20px; }
-      .hero-linkedin svg { fill: currentColor; }
-      .hero-email svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       .about-accordion { margin-top: 34px; }
       .about-accordion-item summary { grid-template-columns: 1fr 42px; gap: 8px 14px; padding: 22px 0; align-items: center; }
       .about-accordion-title { grid-column: 1; grid-row: 1; font-size: 27px; }
@@ -398,12 +463,6 @@
       .startup-contact { margin-top: 36px; gap: 12px; }
       .startup-linkedin { width: 56px; height: 56px; }
       .startup-email { min-height: 56px; padding: 0 18px; font-size: 17px; }
-    }
-    @media (max-height: 690px) and (max-width: 600px) {
-      .hero-content { gap: 18px; padding: 18px; }
-      .hero h1 { font-size: clamp(49px, 8.8svh, 60px); }
-      .hero-description { margin-top: 14px; font-size: 16px; line-height: 1.32; }
-      .hero-linkedin, .hero-email, .hero-scroll { width: 46px; height: 46px; }
     }
     @media (max-width: 360px) {
       .work-card .work-card-logo { max-width: 100% !important; }
@@ -485,23 +544,25 @@
       <section class="hero">
         <div class="hero-content">
           <div class="hero-copy">
-            <h1><span><b>Hi, I’m</b></span><span><b>Daniel</b></span></h1>
+            <div class="hero-title">
+              <h1><span><b>Daniel <em>Sušina</em></b></span></h1>
+              <a class="hero-scroll interactive" href="#about" aria-label="Scroll to about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="m6.5 14.5 5.5 5.5 5.5-5.5"/></svg></a>
+            </div>
             <p class="hero-description">I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.</p>
           </div>
           <div class="hero-meta">
+            <span class="hero-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Trenčín, SK</span>
             <div class="hero-socials">
               <a class="hero-linkedin interactive" href="https://www.linkedin.com/in/daniel-susina/" target="_blank" rel="noreferrer" aria-label="Daniel Susina on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.7H3.4V19h3.1V8.7Zm.2-3.2C6.7 4.5 6 3.8 4.9 3.8S3 4.5 3 5.5s.8 1.8 1.9 1.8 1.8-.8 1.8-1.8ZM20.9 13.1c0-3.1-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.7h-3.1V19h3.1v-5.1c0-1.3.3-2.7 2-2.7s1.8 1.6 1.8 2.8v5h3.1l.2-5.9Z"/></svg></a>
               <a class="hero-email interactive" href="mailto:daniel@teenwear.eu" aria-label="Email Daniel Susina"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 6 8 6 8-6"/></svg></a>
             </div>
-            <span>Founder of NULL Pouches & Teenwear</span>
-            <a class="hero-scroll interactive" href="#about" aria-label="Scroll to about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="m6.5 14.5 5.5 5.5 5.5-5.5"/></svg></a>
           </div>
         </div>
       </section>
     </div>
 
     <section class="section shell" id="about"><div class="about-layout reveal"><div class="about-copy">
-      <h2>I’ve generated over <strong class="revenue-highlight">€800,000</strong> in cumulative revenue since I started building businesses.</h2>
+      <h2>My businesses have generated over <strong class="revenue-highlight">€800,000</strong> in revenue.</h2>
 
       <div class="about-accordion" id="aboutAccordion">
         <details class="about-accordion-item interactive">
@@ -598,8 +659,8 @@
 
     const translations = {
       en: {
-        title: 'Daniel Susina | Founder of NULL Pouches & Teenwear', heroTitle: '<span><b>Hi, I’m</b></span><span><b>Daniel</b></span>', heroDescription: 'I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.', heroMeta: 'Founder of NULL Pouches & Teenwear',
-        aboutHeading: 'I’ve generated over <strong class="revenue-highlight">€800,000</strong> in cumulative revenue since I started building businesses.',
+        title: 'Daniel Susina | Founder of NULL Pouches & Teenwear', heroDescription: 'I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.', heroScroll: 'About me',
+        aboutHeading: 'My businesses have generated over <strong class="revenue-highlight">€800,000</strong> in revenue.',
         aboutMeTitle: 'About me', aboutMeTeaser: 'I started building websites at 12.', aboutMeBody: '<p>When I was 12, I started designing websites simply because I loved making things on the internet. I had no idea where it would lead. Before long, I was building sites for my first clients and learning how to turn ideas into things people could actually use.</p><p>At 18, I launched Teenwear.eu as a small ecommerce experiment. It gradually grew into an international fashion business and forced me to learn every part of building a company hands-on, from sourcing and brand strategy to marketing, operations, customer experience and growth.</p><p>With NULL, I’m working on a different part of building a brand: developing the product itself, from the first samples to the final formulas and packaging.</p>',
         whyTitle: 'Why I build', whyTeaser: 'Money has never been my only motivation.', whyBody: '<p>I’ve always been obsessed with creating things. It was never about the money.</p><p>What interests me most is taking an idea that only exists in my head, turning it into something real and then figuring out how to make it better. That started with websites when I was a kid, continued through dozens of small projects and eventually became Teenwear.</p><p>I enjoy solving problems, experimenting, building systems and seeing people actually use something I created.</p><p>For me, the interesting question has always been the same:</p><p>How far can an idea go if I keep improving it?</p>',
         pouchesSubtitle: 'Nicotine-free, tobacco-free pouches in three formulas: Focus, Energy and Sleep.', pouchesLabel: 'The story',
@@ -611,7 +672,7 @@
         matchlyStatus: 'In progress', podcastHeading: 'Watch a <strong>podcast</strong> with me.', startupHeading: 'Building something ambitious? I’m always open to <strong>helping.</strong>', startupNote: 'If you’re building a technology startup with real potential and think I could add value, <strong>reach out.</strong> I enjoy helping founders solve practical problems, shape products, improve growth and build systems that scale. I’m happy to advise, collaborate or jump in where it makes sense.', tags: ['Product & UX','Growth','AI & Automation','Ecommerce','Brand & Systems'], nav: ['Home','About','Projects','Podcast','Collab'], languageLabel: 'Switch language to Slovak'
       },
       sk: {
-        title: 'Daniel Susina | Zakladateľ značiek NULL Pouches a Teenwear', heroTitle: '<span><b>Ahoj, som</b></span><span><b>Daniel</b></span>', heroDescription: 'V 18 rokoch som založil Teenwear. Dnes budujem NULL, značku funkčných vrecúšok bez nikotínu.', heroMeta: 'Zakladateľ značiek NULL Pouches a Teenwear',
+        title: 'Daniel Susina | Zakladateľ značiek NULL Pouches a Teenwear', heroDescription: 'V 18 rokoch som založil Teenwear. Dnes budujem NULL, značku funkčných vrecúšok bez nikotínu.', heroScroll: 'O mne',
         aboutHeading: 'Moje projekty dosiahli celkové tržby vyše <strong class="revenue-highlight">800 000 €</strong>.',
         aboutMeTitle: 'Niečo o mne', aboutMeTeaser: 'Začínal som v 12 rokoch programovaním webstránok.', aboutMeBody: '<p>Keď som mal 12 rokov, začal som navrhovať webstránky jednoducho preto, že ma bavilo tvoriť veci na internete. Netušil som, kam ma to zavedie. Netrvalo dlho a robil som weby pre svojich prvých klientov a učil sa premieňať nápady na veci, ktoré ľudia dokážu reálne používať.</p><p>V 18 rokoch som spustil Teenwear.eu ako malý ecommerce experiment. Postupne vyrástol na medzinárodný fashion biznis a prinútil ma naučiť sa každú časť budovania firmy priamo v praxi, od sourcingu a brand stratégie až po marketing, operácie, zákaznícku skúsenosť a rast.</p><p>Pri značke NULL sa venujem aj samotnému vývoju produktu, od prvých vzoriek až po finálne zloženie a dizajn obalov.</p>',
         whyTitle: 'Prečo podnikám?', whyTeaser: 'Peniaze nikdy neboli moja jediná motivácia.', whyBody: '<p>Odjakživa som bol posadnutý tvorbou vecí. Nikdy to nebolo o peniazoch.</p><p>Najviac ma zaujíma vziať nápad, ktorý existuje iba v mojej hlave, premeniť ho na niečo reálne a potom hľadať, ako ho spraviť lepšie. Začalo to webstránkami, keď som bol dieťa, pokračovalo desiatkami malých projektov a nakoniec z toho vznikol Teenwear.</p><p>Baví ma riešiť problémy, experimentovať, budovať systémy a vidieť, že ľudia reálne používajú niečo, čo som vytvoril.</p><p>Pre mňa bola vždy najzaujímavejšia tá istá otázka:</p><p>Kam až sa môže jeden nápad dostať, ak ho budem stále zlepšovať?</p>',
@@ -630,9 +691,8 @@
       const t = translations[lang];
       document.documentElement.lang = lang === 'sk' ? 'sk' : 'en';
       document.title = t.title;
-      document.querySelector('.hero h1').innerHTML = t.heroTitle;
       document.querySelector('.hero-description').textContent = t.heroDescription;
-      document.querySelector('.hero-meta > span').textContent = t.heroMeta;
+      document.querySelector('.hero-scroll').setAttribute('aria-label', t.heroScroll);
       document.querySelector('#about .about-copy h2').innerHTML = t.aboutHeading;
 
       const aboutItems = document.querySelectorAll('.about-accordion-item');
