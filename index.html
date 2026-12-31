@@ -54,7 +54,7 @@
     .mobile-menu a { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; color: #161614; transition: background .22s ease, transform .22s ease; }
     .mobile-menu a { position: relative; }
     .cursor { top: -50px; left: -50px; }
-    .mobile-menu { max-width: calc(100vw - 20px); bottom: max(12px,env(safe-area-inset-bottom)); }
+    .mobile-menu { max-width: calc(100vw - 20px); bottom: max(20px,env(safe-area-inset-bottom)); }
     .mobile-menu .language-toggle { flex-shrink: 0; }
     .mobile-menu a:focus-visible, .language-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
@@ -75,9 +75,7 @@
     .hero { background-image: url("https://cdn.shopify.com/s/files/1/0685/9060/0494/files/WhatsApp_Image_2026-08-07_at_14.23.36.jpg?v=1786105667") !important; }
     .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.05) 65%), linear-gradient(0deg, rgba(0,0,0,.71) 0%, rgba(0,0,0,.06) 57%) !important; }
     .hero-socials { display: none; }
-    .hero-frame { min-height: 100svh; }
-    .hero-frame .hero { min-height: calc(100svh - 104px) !important; }
-    .hero-frame + .marquee { margin-top: 0 !important; }
+    .hero-frame .hero { min-height: calc(100svh - 20px) !important; padding-bottom: 84px; }
     .hero h1 i { font-style: normal; color: var(--accent); }
     .hero-description { text-wrap: pretty; max-width: 27em; color: rgba(255,255,255,.94); }
     .hero-scroll { color: var(--ink); background: var(--accent); border-color: transparent; }
@@ -90,7 +88,7 @@
       #about { padding-bottom: clamp(32px,4vw,68px); }
     }
     @media (min-width: 901px) {
-      .hero { background-position: center 27%; }
+      .hero-frame .hero { background-position: center 27%; padding-bottom: 48px; }
       .hero-content { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
       .hero-meta { justify-content: flex-end; }
     }
@@ -102,16 +100,32 @@
       .hero-description { margin-top: 20px; font-size: clamp(17px,3vw,20px); }
     }
     @media (max-width: 600px) {
-      .hero-frame .hero { min-height: max(462px, calc(100svh - 94px - max(0px, env(safe-area-inset-bottom) - 12px))) !important; }
+      .hero-frame .hero { min-height: max(540px, calc(100svh - 16px)) !important; padding-bottom: calc(78px + max(0px, env(safe-area-inset-bottom) - 12px)); }
       .hero h1 { font-size: clamp(54px,16vw,82px); }
       .hero-content { padding: 24px 22px; gap: 30px; }
       .hero-description { max-width: 98%; }
     }
-    .marquee { margin-bottom: 0; transform: none !important; }
-    #about { padding-top: var(--pad); }
+    #about { padding-top: clamp(22px, 3vw, 40px) !important; }
     #about .about-layout { display: block; }
     #about .about-copy h2 { max-width: 1280px; margin: 0 auto; font-size: clamp(38px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -.05em; font-weight: 400; text-align: center; }
-    #about .revenue-highlight { font: inherit; font-weight: 700; color: inherit; white-space: nowrap; background: linear-gradient(transparent 74%,var(--accent) 74% 89%,transparent 89%); }
+    .revenue-highlight, .startup-heading strong {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .revenue-highlight::after, .startup-heading strong::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: .185em;
+      bottom: -.14em;
+      background: var(--accent);
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q15 1 31 6 T61 6 T91 6 T121 6 T151 6 T181 6 T211 6 Q226 1 238 5' stroke='black' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      -webkit-mask: var(--wave) center / 100% 100% no-repeat;
+      mask: var(--wave) center / 100% 100% no-repeat;
+    }
+    html[lang="en"] #about .about-copy h2 { line-height: 1.12 !important; }
     #about h2, .startup-heading, .podcast-heading { text-wrap: balance; }
 
     .about-accordion { max-width: 1180px; margin: clamp(42px, 5vw, 72px) auto 0; border-top: 1px solid rgba(11,11,11,.2); }
@@ -205,7 +219,7 @@
       .mobile-menu { gap: 4px; padding: 6px; }
       .mobile-menu a { width: 46px; height: 46px; border-radius: 15px; }
       .language-toggle { width: 58px; height: 46px; border-radius: 15px; font-size: 9px; gap: 4px; }
-      #about { padding-top: 46px; padding-bottom: 24px; }
+      #about { padding-bottom: 24px; }
       #about .about-copy h2 { font-size: clamp(31px, 8vw, 44px); line-height: 1.04; }
       .hero-socials { display: flex; align-items: center; gap: 10px; }
       .hero-linkedin, .hero-email { width: 54px; height: 54px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -306,11 +320,6 @@
         </div>
       </section>
     </div>
-
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">
-      <span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>E-COMMERCE</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7.5 3 2.5M17 7.5 14 10M7 16.5l3-2.5M17 16.5 14 14"/></svg>AI SYSTEMS</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 4V2M20 12h2M12 20v2M4 12H2"/></svg>BRAND STRATEGY</span><span><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>GROWTH</span><span><svg viewBox="0 0 24 24"><path d="m13 2-7 11h6l-1 9 7-12h-6l1-8Z"/></svg>AUTOMATION</span><span><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>OPERATIONS</span><span><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3"/><path d="M12 12v9"/></svg>PRODUCT</span>
-      <span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>E-COMMERCE</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7.5 3 2.5M17 7.5 14 10M7 16.5l3-2.5M17 16.5 14 14"/></svg>AI SYSTEMS</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 4V2M20 12h2M12 20v2M4 12H2"/></svg>BRAND STRATEGY</span><span><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>GROWTH</span><span><svg viewBox="0 0 24 24"><path d="m13 2-7 11h6l-1 9 7-12h-6l1-8Z"/></svg>AUTOMATION</span><span><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>OPERATIONS</span><span><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3"/><path d="M12 12v9"/></svg>PRODUCT</span>
-    </div></div>
 
     <section class="section shell" id="about"><div class="about-layout reveal"><div class="about-copy">
       <h2>I’ve generated over <strong class="revenue-highlight">€800,000</strong> in cumulative revenue since I started building businesses.</h2>
@@ -433,7 +442,7 @@
         teenwearStory: '<strong>Teenwear vznikol v decembri 2022 z jednoduchej otázky: dokážem vybudovať ecommerce značku úplne od nuly?</strong> Spustil som ho v 18 rokoch a veľmi rýchlo som sa ocitol v každej časti biznisu, od sourcingu a výberu produktov až po značku, performance marketing, zákaznícku skúsenosť, logistiku a operácie. Tržby dosiahli <strong>€93K v prvom celom roku, €205K+ v roku 2024 a €431K v roku 2025</strong>. Teenwear však pre mňa nie je len o číslach. Je to reálny systém, na ktorom som sa naučil, ako ecommerce vybudovať, škálovať a každý deň zlepšovať.',
         sizooSubtitle: 'AI sizing asistent Teenwearu, ktorý premieňa výšku, váhu a reálny feedback z vrátení na presnejšie odporúčania veľkostí.', sizooLabel: 'Ako to funguje', sizooStory: '<strong>Sizoo je súčasť Teenwearu a vzniklo preto, aby riešilo jeden z najotravnejších problémov fashion ecommerce: zlú veľkosť.</strong> Zákazník zadá svoju výšku a váhu a AI mu odporučí veľkosť, ktorá mu s najväčšou pravdepodobnosťou sadne. Nie je to však iba inteligentnejšia size guide. Sizoo je napojené na Teenwear return portal, sleduje feedback zákazníkov aj dôvody vrátenia a tieto reálne dáta využíva na ďalšie spresňovanie odporúčaní. Výsledkom je jednoduchší výber veľkosti, väčšia istota pred nákupom a systém navrhnutý tak, aby <strong>znižoval počet vrátení kvôli nesprávnej veľkosti</strong>.',
         tryonSubtitle: 'Naše vlastné AI riešenie, vďaka ktorému si zákazník môže pozrieť Teenwear produkt priamo na sebe ešte pred nákupom.', tryonLabel: 'Ako to funguje', tryonStory: '<strong>AI Try-on mení obyčajnú produktovú stránku na osobný zážitok.</strong> Zákazník nahrá svoju fotku, vyberie si Teenwear produkt a naše AI vytvorí vizualizáciu toho, ako by na ňom daný kúsok mohol vyzerať. Celé riešenie sme vyvinuli interne, pretože online móde stále chýba jedna dôležitá vec: možnosť predstaviť si produkt na sebe. Namiesto toho, aby si zákazník skúšal predstaviť outfit podľa modela, uvidí ho priamo na vlastnej fotke. Rozhodovanie je jednoduchšie, rastie istota pred checkoutom a funkcia <strong>podporuje predaj tým, že zákazníkovi pomáha vytvoriť si vzťah k produktu ešte pred nákupom</strong>.',
-        matchlyStatus: 'Vo vývoji', podcastHeading: 'Pozri si <strong>podcast</strong> so mnou.', startupHeading: 'Buduješ niečo ambiciózne? Rád <strong>pomôžem.</strong>', startupNote: 'Ak buduješ technologický startup s reálnym potenciálom a myslíš si, že viem priniesť hodnotu, <strong>ozvi sa.</strong> Baví ma pomáhať founderom riešiť praktické problémy, formovať produkty, zlepšovať rast a budovať systémy, ktoré sa dajú škálovať. Rád poradím, zapojím sa do spolupráce alebo pomôžem tam, kde to dáva zmysel.', tags: ['Produkt & UX','Rast','AI & Automatizácia','Ecommerce','Značka & systémy'], nav: ['Domov','O mne','Projekty','Podcast','Spolupráca'], languageLabel: 'Prepnúť jazyk do angličtiny'
+        matchlyStatus: 'Vo vývoji', podcastHeading: 'Pozri si <strong>podcast</strong> so mnou.', startupHeading: 'Buduješ niečo ambiciózne? <strong>Rád pomôžem.</strong>', startupNote: 'Ak buduješ technologický startup s reálnym potenciálom a myslíš si, že viem priniesť hodnotu, <strong>ozvi sa.</strong> Baví ma pomáhať founderom riešiť praktické problémy, formovať produkty, zlepšovať rast a budovať systémy, ktoré sa dajú škálovať. Rád poradím, zapojím sa do spolupráce alebo pomôžem tam, kde to dáva zmysel.', tags: ['Produkt & UX','Rast','AI & Automatizácia','Ecommerce','Značka & systémy'], nav: ['Domov','O mne','Projekty','Podcast','Spolupráca'], languageLabel: 'Prepnúť jazyk do angličtiny'
       }
     };
 
