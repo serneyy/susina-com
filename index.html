@@ -65,7 +65,8 @@
       position: fixed;
       z-index: 1200;
       left: 50%;
-      bottom: max(20px, env(safe-area-inset-bottom));
+      bottom: var(--dock-bottom);
+      height: var(--dock-height);
       transform: translateX(-50%);
       display: flex !important;
       align-items: center;
@@ -208,7 +209,17 @@
     .hero { background-image: url("https://cdn.shopify.com/s/files/1/0685/9060/0494/files/WhatsApp_Image_2026-08-07_at_14.23.36.jpg?v=1786105667") !important; }
     .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.05) 65%), linear-gradient(0deg, rgba(0,0,0,.71) 0%, rgba(0,0,0,.06) 57%) !important; }
     .hero-socials { display: none; }
-    .hero-frame .hero { min-height: calc(100svh - 20px) !important; padding-bottom: 84px; }
+    :root {
+      --dock-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+      --dock-height: 64px;
+      --dock-space: calc(var(--dock-bottom) + var(--dock-height) + 12px);
+      --frame-top: 10px;
+    }
+    .hero-frame { padding-top: var(--frame-top); padding-bottom: var(--dock-space); }
+    .hero-frame .hero {
+      min-height: calc(100svh - var(--frame-top) - var(--dock-space)) !important;
+      min-height: calc(100dvh - var(--frame-top) - var(--dock-space)) !important;
+    }
     .hero h1 span:first-child { font-size: .45em; line-height: 1.14; letter-spacing: -.05em; margin-bottom: .14em; }
     .hero h1 span:first-child b { font-weight: 400; }
     .hero h1 span:last-child { padding-right: .04em; }
@@ -224,7 +235,7 @@
       #about { padding-bottom: clamp(32px,4vw,68px); }
     }
     @media (min-width: 901px) {
-      .hero-frame .hero { background-position: center 27%; padding-bottom: 48px; }
+      .hero-frame .hero { background-position: center 27%; }
       .hero-content { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
       .hero-meta { justify-content: flex-end; }
     }
@@ -236,19 +247,7 @@
       .hero-description { margin-top: 20px; font-size: clamp(17px,3vw,20px); }
     }
     @media (max-width: 600px) {
-      .hero-frame .hero {
-        min-height: max(540px, calc(100svh - 16px)) !important;
-        padding-bottom: calc(78px + max(0px, env(safe-area-inset-bottom) - 12px));
-      }
-      @media (orientation: portrait) {
-        :root { --dock-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
-        .mobile-menu { bottom: var(--dock-bottom); }
-        .hero-frame .hero {
-          /* 8px above the portrait, 12px of photo below the dock. */
-          min-height: calc(100dvh - 8px - var(--dock-bottom) + 12px) !important;
-          padding-bottom: calc(78px + clamp(0px, env(safe-area-inset-bottom, 0px) - 12px, 8px));
-        }
-      }
+      :root { --dock-height: 58px; --frame-top: 8px; }
       .hero h1 { font-size: clamp(56px,min(19vw,10svh),86px); }
       .hero-content { padding: 22px; gap: 22px; }
       .hero-description { max-width: 100%; margin-top: 16px; line-height: 1.34; }
@@ -418,6 +417,7 @@
       .hero-linkedin, .hero-email, .hero-scroll { width: 46px; height: 46px; }
     }
     @media (max-width: 360px) {
+      :root { --dock-height: 56px; }
       .work-card .work-card-logo { max-width: 100% !important; }
     }
     @media (min-width: 901px) {
