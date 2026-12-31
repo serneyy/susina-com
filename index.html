@@ -311,16 +311,8 @@
     .work-card h3 { margin: 0; font-size: clamp(38px, 5vw, 72px); line-height: .94; letter-spacing: -.06em; font-weight: 700; }
     .work-card-logo { display: block; width: auto; height: auto; max-width: min(100%, 360px); max-height: 72px; object-fit: contain; object-position: left center; }
     .null-logo { margin-left: -5px; }
-    .null-range { display: flex; align-items: center; justify-content: center; gap: 3%; }
-    .null-range figure { margin: 0; width: 31%; max-width: 144px; text-align: center; }
-    .null-range img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgba(0,0,0,.14)); transition: transform .35s ease; }
-    .null-range figcaption { margin-top: 9px; font-size: clamp(11px, .84vw, 13px); font-weight: 500; letter-spacing: -.01em; color: #e2dfe6; }
-    @media (hover: hover) and (pointer: fine) {
-      .null-range figure:hover img { transform: translateY(-5px) rotate(-4deg); }
-    }
     .null-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; border-radius: 30px; color: white; background: var(--ink); font-size: 15px; font-weight: 700; transition: background .2s, color .2s; }
     .null-link:hover, .null-link:focus-visible { color: var(--ink); background: var(--accent); }
-    @media (max-width: 900px) { .null-range { grid-column: 1 / -1; grid-row: 2; } }
     .work-card-logo.matchly-logo { max-width: min(100%, 300px); max-height: 68px; }
     .work-card-subtitle { text-wrap: pretty; margin-top: 16px; max-width: 670px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.28; letter-spacing: -.025em; color: #343431; }
     .work-card-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-left: 1px solid var(--line); }
@@ -424,6 +416,7 @@
     }
     @media (min-width: 601px) {
       .work-card summary > div:empty { display: none; }
+      .work-card[data-project="pouches"] summary,
       .work-card summary:has(> div:empty) { grid-template-columns: minmax(0,1fr) 54px; }
     }
     /* Project overview */
@@ -479,8 +472,6 @@
       .projects-list .work-card .work-metric strong { font-size: 28px !important; }
       .projects-list .work-card .work-metric span { font-size: 11.5px !important; }
       .projects-list [data-project="pouches"] { background: radial-gradient(ellipse at 50% 75%,#514e59,transparent 68%),#121215 !important; }
-      .projects-list .null-range { margin: 0 -7px 3px; gap: 2%; }
-      .projects-list .null-range figure { width: 32%; }
       .projects-list .work-card-detail { margin-inline: 22px !important; }
     }
     /* Keep prose consistent across both languages and all expanded sections. */
@@ -567,11 +558,6 @@
           <div class="work-card-main">
             <img class="work-card-logo null-logo" src="./null-logo.png" alt="NULL Pouches" width="1688" height="652" />
             <p class="work-card-subtitle">Functional pouches <strong>without nicotine or tobacco</strong>. Available in three varieties, Focus, Energy and Sleep.</p>
-          </div>
-          <div class="null-range">
-            <figure><img src="./null-focus.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Spearmint</figcaption></figure>
-            <figure><img src="./null-energy.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Peach Ice</figcaption></figure>
-            <figure><img src="./null-sleep.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Night Cherry</figcaption></figure>
           </div>
           <span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span>
         </summary>
