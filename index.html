@@ -50,6 +50,16 @@
     .desktop-nav { display: none !important; }
     .mobile-menu { position: fixed; z-index: 1200; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex !important; align-items: center; gap: 6px; padding: 7px; border: 1px solid rgba(11,11,11,.12); border-radius: 24px; background: rgba(249,249,244,.82); box-shadow: 0 18px 50px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.72); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
     .mobile-menu a { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; color: #161614; transition: background .22s ease, transform .22s ease; }
+    .mobile-menu a { position: relative; }
+    .cursor { top: -50px; left: -50px; }
+    .mobile-menu { max-width: calc(100vw - 20px); bottom: max(12px,env(safe-area-inset-bottom)); }
+    .mobile-menu .language-toggle { flex-shrink: 0; }
+    .mobile-menu a:focus-visible, .language-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
+    @media (pointer: fine) and (hover: hover) {
+      .mobile-menu a::after { content: attr(aria-label); position: absolute; bottom: calc(100% + 15px); left: 50%; color: white; background: var(--ink); padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; transform: translate(-50%,5px); opacity: 0; transition: opacity .16s, transform .16s; pointer-events: none; }
+      .mobile-menu a:is(:hover,:focus-visible)::after { opacity: 1; transform: translate(-50%,0); }
+    }
     .mobile-menu a.active { background: var(--accent); }
     .mobile-menu a:active { transform: scale(.94); }
     .language-toggle { width: 68px; height: 52px; padding: 0; border: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(11,11,11,.055); color: #161614; cursor: pointer; font-size: 10px; line-height: 1; font-weight: 700; letter-spacing: .05em; transition: background .22s ease, transform .22s ease; }
@@ -61,13 +71,46 @@
     @media (hover:hover) and (pointer:fine) { .mobile-menu a:not(.active):hover { background: rgba(11,11,11,.07); } }
     @media (min-width:1101px) and (hover:hover) and (pointer:fine) { .hero-frame { padding-top: 10px; } .hero { min-height: calc(100svh - 20px); } }
     .hero { background-image: url("https://cdn.shopify.com/s/files/1/0685/9060/0494/files/WhatsApp_Image_2026-08-07_at_14.23.36.jpg?v=1786105667") !important; }
-    .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.42) 48%, rgba(0,0,0,.16) 78%), linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.12) 62%) !important; }
+    .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.05) 65%), linear-gradient(0deg, rgba(0,0,0,.71) 0%, rgba(0,0,0,.06) 57%) !important; }
     .hero-socials { display: none; }
+    .hero-frame { min-height: 100svh; }
+    .hero-frame .hero { min-height: calc(100svh - 104px) !important; }
+    .hero-frame + .marquee { margin-top: 0 !important; }
+    .hero h1 i { font-style: normal; color: var(--accent); }
+    .hero-description { text-wrap: pretty; max-width: 27em; color: rgba(255,255,255,.94); }
+    .hero-scroll { color: var(--ink); background: var(--accent); border-color: transparent; }
+    .hero-scroll:hover { background: white; }
+    .hero-meta { align-items: center; flex-direction: row; gap: 10px; }
+    .hero-meta > span { display: none; }
+    .hero-content { gap: clamp(26px,4vw,50px); }
+    @media (min-width: 601px) {
+      .hero-scroll { width: 58px; height: 58px; }
+      #about { padding-bottom: clamp(32px,4vw,68px); }
+    }
+    @media (min-width: 901px) {
+      .hero { background-position: center 27%; }
+      .hero-content { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
+      .hero-meta { justify-content: flex-end; }
+    }
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero { background-position: 58% 38%; }
+      .hero::before { background: linear-gradient(0deg,rgba(0,0,0,.91),rgba(0,0,0,.57) 33%,rgba(0,0,0,.09) 66%),linear-gradient(90deg,rgba(0,0,0,.34),transparent 80%) !important; }
+      .hero-scroll { margin-left: auto; }
+      .hero-description { margin-top: 20px; font-size: clamp(17px,3vw,20px); }
+    }
+    @media (max-width: 600px) {
+      .hero-frame .hero { min-height: max(462px, calc(100svh - 94px - max(0px, env(safe-area-inset-bottom) - 12px))) !important; }
+      .hero h1 { font-size: clamp(54px,16vw,82px); }
+      .hero-content { padding: 24px 22px; gap: 30px; }
+      .hero-description { max-width: 98%; }
+    }
     .marquee { margin-bottom: 0; transform: none !important; }
     #about { padding-top: var(--pad); }
     #about .about-layout { display: block; }
     #about .about-copy h2 { max-width: 1280px; margin: 0 auto; font-size: clamp(38px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -.05em; font-weight: 400; text-align: center; }
-    #about .revenue-highlight { font: inherit; font-weight: 700; color: inherit; }
+    #about .revenue-highlight { font: inherit; font-weight: 700; color: inherit; white-space: nowrap; background: linear-gradient(transparent 74%,var(--accent) 74% 89%,transparent 89%); }
+    #about h2, .startup-heading, .podcast-heading { text-wrap: balance; }
 
     .about-accordion { max-width: 1180px; margin: clamp(42px, 5vw, 72px) auto 0; border-top: 1px solid rgba(11,11,11,.2); }
     .about-accordion-item { border-bottom: 1px solid rgba(11,11,11,.2); }
@@ -94,8 +137,10 @@
     .projects-heading strong { font-weight: 700; }
     .projects-list { padding-bottom: clamp(105px, 11vw, 170px); display: grid; gap: 14px; }
     .work-card { margin: 0; border: 1px solid rgba(11,11,11,.18); border-radius: 28px; background: rgba(251,251,247,.78); overflow: hidden; transition: border-color .3s ease, transform .35s cubic-bezier(.16,1,.3,1), background .3s ease; }
-    .work-card:hover { border-color: rgba(11,11,11,.42); transform: translateY(-2px); background: var(--paper); }
-    .work-card[open] { border-color: var(--ink); background: var(--paper); }
+    @media (hover: hover) {
+      .work-card:hover { border-color: rgba(11,11,11,.36); transform: translateY(-2px); background: var(--paper); box-shadow: 0 10px 24px rgba(20,20,10,.045); }
+    }
+    .work-card[open] { box-shadow: 0 10px 28px rgba(20,20,10,.06); border-color: var(--ink); background: var(--paper); }
     .work-card summary { list-style: none; cursor: pointer; padding: clamp(24px, 3vw, 42px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(390px, .9fr) 56px; gap: clamp(22px, 3vw, 48px); align-items: center; }
     .work-card summary::-webkit-details-marker { display: none; }
     .work-card-main { min-width: 0; }
@@ -103,12 +148,21 @@
     .work-card-logo { display: block; width: auto; height: auto; max-width: min(100%, 360px); max-height: 72px; object-fit: contain; object-position: left center; }
     .null-logo { filter: brightness(0); margin-left: -6px; }
     .null-range { display: flex; align-items: center; justify-content: center; gap: 3%; }
-    .null-range img { width: 31%; max-width: 144px; height: auto; }
-    .null-link { display: inline-block; margin-top: 20px; font-size: 16px; font-weight: 700; border-bottom: 1px solid; }
-    .null-link:hover, .null-link:focus-visible { background: var(--accent); }
+    .null-range figure { margin: 0; width: 31%; max-width: 144px; text-align: center; }
+    .null-range img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgba(0,0,0,.14)); transition: transform .35s ease; }
+    .null-range figcaption { margin-top: 11px; font-size: clamp(10px, .84vw, 13px); font-weight: 600; letter-spacing: -.025em; color: #464640; }
+    .null-range figcaption::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 5px 1px 0; background: var(--flavor); }
+    .null-range figure:nth-child(1) { --flavor: #c82bde; }
+    .null-range figure:nth-child(2) { --flavor: #f30baf; }
+    .null-range figure:nth-child(3) { --flavor: #8774ee; }
+    @media (hover: hover) and (pointer: fine) {
+      .null-range figure:hover img { transform: translateY(-5px) rotate(-4deg); }
+    }
+    .null-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; border-radius: 30px; color: white; background: var(--ink); font-size: 15px; font-weight: 700; transition: background .2s, color .2s; }
+    .null-link:hover, .null-link:focus-visible { color: var(--ink); background: var(--accent); }
     @media (max-width: 900px) { .null-range { grid-column: 1 / -1; grid-row: 2; } }
     .work-card-logo.matchly-logo { max-width: min(100%, 300px); max-height: 68px; }
-    .work-card-subtitle { margin-top: 16px; max-width: 670px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.28; letter-spacing: -.025em; color: #343431; }
+    .work-card-subtitle { text-wrap: pretty; margin-top: 16px; max-width: 670px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.28; letter-spacing: -.025em; color: #343431; }
     .work-card-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-left: 1px solid var(--line); }
     .work-metric { min-height: 96px; padding: 10px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; }
     .work-metric:last-child { border-right: 0; }
@@ -116,7 +170,7 @@
     .work-metric span { font-size: 9px; line-height: 1.25; letter-spacing: .1em; text-transform: uppercase; color: #555550; font-weight: 700; text-align: center; }
     .work-card-toggle { width: 54px; height: 54px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink); transition: transform .35s ease, background .25s ease, border-color .25s ease; }
     .work-card-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .work-card[open] .work-card-toggle { transform: rotate(180deg); background: var(--accent); border-color: var(--ink); }
+    .work-card[open] .work-card-toggle { transform: rotate(180deg); background: var(--ink); color: var(--accent); border-color: var(--ink); }
     .work-card-detail { display: grid; grid-template-columns: .55fr 1.45fr; gap: 36px; margin: 0 clamp(24px, 3vw, 42px); padding: clamp(28px, 3vw, 44px) 0 clamp(34px, 4vw, 58px); border-top: 1px solid var(--line); }
     .work-card-detail-label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
     .work-card-detail p { max-width: 800px; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -.03em; }
@@ -197,13 +251,36 @@
       .startup-linkedin { width: 56px; height: 56px; }
       .startup-email { min-height: 56px; padding: 0 18px; font-size: 17px; }
     }
+    @media (max-height: 635px) and (max-width: 600px) {
+      .hero-content { gap: 18px; padding: 18px; }
+      .hero h1 { font-size: 48px; }
+      .hero-description { margin-top: 14px; font-size: 16px; line-height: 1.32; }
+      .hero-linkedin, .hero-email, .hero-scroll { width: 46px; height: 46px; }
+    }
+    @media (max-width: 360px) {
+      .mobile-menu { gap: 2px; padding: 5px; }
+      .mobile-menu a { width: 44px; height: 44px; }
+      .work-card .work-card-logo { max-width: 100% !important; }
+      .null-range figcaption::before { display: none; }
+    }
+    @media (min-width: 901px) {
+      .work-card summary { grid-template-columns: minmax(0,1.15fr) minmax(396px,1fr) 54px; }
+      .work-card .work-metric strong { font-size: clamp(27px,2.38vw,39px) !important; }
+    }
+    @media (min-width: 601px) {
+      .work-card summary > div:empty { display: none; }
+      .work-card summary:has(> div:empty) { grid-template-columns: minmax(0,1fr) 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 b, .hero-description { animation: none; opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
   <div class="cursor" id="cursor"></div>
 
   <nav class="mobile-menu" aria-label="Site navigation">
-    <a href="#top" class="active" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+    <a href="#top" class="active" aria-current="location" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
     <a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.8 20c.7-4 2.9-6 6.2-6s5.5 2 6.2 6"/></svg></a>
     <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="2"/><path d="M9 6.5V4.7h6v1.8"/><path d="M3.5 11.5h17"/></svg></a>
     <a href="#podcast" aria-label="Podcast"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg></a>
@@ -216,7 +293,7 @@
       <section class="hero">
         <div class="hero-content">
           <div class="hero-copy">
-            <h1><span><b>Hi, I’m</b></span><span><b>Daniel.</b></span></h1>
+            <h1><span><b>Hi, I’m</b></span><span><b>Daniel<i>.</i></b></span></h1>
             <p class="hero-description">I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.</p>
           </div>
           <div class="hero-meta">
@@ -279,10 +356,10 @@
             <img class="work-card-logo null-logo" src="./null-logo.png" alt="NULL Pouches" width="1688" height="652" />
             <p class="work-card-subtitle">Nicotine-free, tobacco-free pouches in three formulas: Focus, Energy and Sleep.</p>
           </div>
-          <div class="null-range" aria-hidden="true">
-            <img src="./null-focus.webp" width="360" height="360" alt="" loading="lazy" />
-            <img src="./null-energy.webp" width="360" height="360" alt="" loading="lazy" />
-            <img src="./null-sleep.webp" width="360" height="360" alt="" loading="lazy" />
+          <div class="null-range">
+            <figure><img src="./null-focus.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Spearmint</figcaption></figure>
+            <figure><img src="./null-energy.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Peach Ice</figcaption></figure>
+            <figure><img src="./null-sleep.webp" width="360" height="360" alt="" loading="lazy" /><figcaption>Night Cherry</figcaption></figure>
           </div>
           <span class="work-card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </summary>
@@ -316,9 +393,6 @@
       document.querySelectorAll('a, .interactive').forEach((element) => { element.addEventListener('mouseenter', () => cursor.classList.add('big')); element.addEventListener('mouseleave', () => cursor.classList.remove('big')); });
     }
 
-    const hero = document.querySelector('.hero');
-    window.addEventListener('scroll', () => { const y = window.scrollY; if (hero && y < window.innerHeight * 1.1) hero.style.backgroundPosition = `center calc(50% + ${y * 0.055}px)`; }, { passive: true });
-
     let currentLanguage = 'en';
     const LANGUAGE_STORAGE_KEY = 'danielSiteLanguageV2';
 
@@ -337,7 +411,7 @@
 
     const translations = {
       en: {
-        title: 'Daniel Susina | Founder of NULL Pouches & Teenwear', heroTitle: '<span><b>Hi, I’m</b></span><span><b>Daniel.</b></span>', heroDescription: 'I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.', heroMeta: 'Founder of NULL Pouches & Teenwear',
+        title: 'Daniel Susina | Founder of NULL Pouches & Teenwear', heroTitle: '<span><b>Hi, I’m</b></span><span><b>Daniel<i>.</i></b></span>', heroDescription: 'I founded Teenwear at 18. Now I’m building NULL, a brand of nicotine-free functional pouches.', heroMeta: 'Founder of NULL Pouches & Teenwear',
         aboutHeading: 'I’ve generated over <strong class="revenue-highlight">€800,000</strong> in cumulative revenue since I started building businesses.',
         aboutMeTitle: 'About me', aboutMeTeaser: 'I started building websites at 12.', aboutMeBody: '<p>When I was 12, I started designing websites simply because I loved making things on the internet. I had no idea where it would lead. Before long, I was building sites for my first clients and learning how to turn ideas into things people could actually use.</p><p>At 18, I launched Teenwear.eu as a small ecommerce experiment. It gradually grew into an international fashion business and forced me to learn every part of building a company hands-on, from sourcing and brand strategy to marketing, operations, customer experience and growth.</p><p>With NULL, I’m working on a different part of building a brand: developing the product itself, from the first samples to the final formulas and packaging.</p>',
         whyTitle: 'Why I build', whyTeaser: 'Money has never been my only motivation.', whyBody: '<p>I’ve always been obsessed with creating things. It was never about the money.</p><p>What interests me most is taking an idea that only exists in my head, turning it into something real and then figuring out how to make it better. That started with websites when I was a kid, continued through dozens of small projects and eventually became Teenwear.</p><p>I enjoy solving problems, experimenting, building systems and seeing people actually use something I created.</p><p>For me, the interesting question has always been the same:</p><p>How far can an idea go if I keep improving it?</p>',
@@ -350,8 +424,8 @@
         matchlyStatus: 'In progress', podcastHeading: 'Watch a <strong>podcast</strong> with me.', startupHeading: 'Building something ambitious? I’m always open to <strong>helping.</strong>', startupNote: 'If you’re building a technology startup with real potential and think I could add value, <strong>reach out.</strong> I enjoy helping founders solve practical problems, shape products, improve growth and build systems that scale. I’m happy to advise, collaborate or jump in where it makes sense.', tags: ['Product & UX','Growth','AI & Automation','Ecommerce','Brand & Systems'], nav: ['Home','About','Projects','Podcast','Collab'], languageLabel: 'Switch language to Slovak'
       },
       sk: {
-        title: 'Daniel Susina | Zakladateľ značiek NULL Pouches a Teenwear', heroTitle: '<span><b>Ahoj, som</b></span><span><b>Daniel.</b></span>', heroDescription: 'V 18 rokoch som založil Teenwear. Dnes budujem NULL, značku funkčných vrecúšok bez nikotínu.', heroMeta: 'Zakladateľ značiek NULL Pouches a Teenwear',
-        aboutHeading: 'Od začiatku podnikania som vytvoril kumulatívne tržby viac ako <strong class="revenue-highlight">€800,000</strong>.',
+        title: 'Daniel Susina | Zakladateľ značiek NULL Pouches a Teenwear', heroTitle: '<span><b>Ahoj, som</b></span><span><b>Daniel<i>.</i></b></span>', heroDescription: 'V 18 rokoch som založil Teenwear. Dnes budujem NULL, značku funkčných vrecúšok bez nikotínu.', heroMeta: 'Zakladateľ značiek NULL Pouches a Teenwear',
+        aboutHeading: 'Moje projekty dosiahli celkové tržby vyše <strong class="revenue-highlight">800 000 €</strong>.',
         aboutMeTitle: 'Niečo o mne', aboutMeTeaser: 'Začínal som v 12 rokoch programovaním webstránok.', aboutMeBody: '<p>Keď som mal 12 rokov, začal som navrhovať webstránky jednoducho preto, že ma bavilo tvoriť veci na internete. Netušil som, kam ma to zavedie. Netrvalo dlho a robil som weby pre svojich prvých klientov a učil sa premieňať nápady na veci, ktoré ľudia dokážu reálne používať.</p><p>V 18 rokoch som spustil Teenwear.eu ako malý ecommerce experiment. Postupne vyrástol na medzinárodný fashion biznis a prinútil ma naučiť sa každú časť budovania firmy priamo v praxi, od sourcingu a brand stratégie až po marketing, operácie, zákaznícku skúsenosť a rast.</p><p>Pri značke NULL sa venujem aj samotnému vývoju produktu, od prvých vzoriek až po finálne zloženie a dizajn obalov.</p>',
         whyTitle: 'Prečo podnikám?', whyTeaser: 'Peniaze nikdy neboli moja jediná motivácia.', whyBody: '<p>Odjakživa som bol posadnutý tvorbou vecí. Nikdy to nebolo o peniazoch.</p><p>Najviac ma zaujíma vziať nápad, ktorý existuje iba v mojej hlave, premeniť ho na niečo reálne a potom hľadať, ako ho spraviť lepšie. Začalo to webstránkami, keď som bol dieťa, pokračovalo desiatkami malých projektov a nakoniec z toho vznikol Teenwear.</p><p>Baví ma riešiť problémy, experimentovať, budovať systémy a vidieť, že ľudia reálne používajú niečo, čo som vytvoril.</p><p>Pre mňa bola vždy najzaujímavejšia tá istá otázka:</p><p>Kam až sa môže jeden nápad dostať, ak ho budem stále zlepšovať?</p>',
         pouchesSubtitle: 'Funkčné vrecúška bez nikotínu a tabaku v troch variantoch: Focus, Energy a Sleep.', pouchesLabel: 'Ako vznikol NULL',
@@ -437,8 +511,21 @@
 
     const menuLinks = [...document.querySelectorAll('.mobile-menu a')];
     const sections = ['top','about','projects','podcast','contact'].map((id) => document.getElementById(id)).filter(Boolean);
-    const setActiveMenu = () => { let current = 'top'; const marker = window.scrollY + window.innerHeight * .42; sections.forEach((section) => { if (section.offsetTop <= marker) current = section.id; }); menuLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${current}`)); };
+    const setActiveMenu = () => {
+      let current = 'top';
+      const marker = window.scrollY + window.innerHeight * .42;
+      sections.forEach((section) => { if (section.offsetTop <= marker) current = section.id; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = 'contact';
+      menuLinks.forEach((link) => {
+        const active = link.hash === '#' + current;
+        if (link.classList.contains('active') === active) return;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
     window.addEventListener('scroll', setActiveMenu, { passive: true });
+    window.addEventListener('resize', setActiveMenu);
     setActiveMenu();
     detectInitialLanguage();
   </script>
