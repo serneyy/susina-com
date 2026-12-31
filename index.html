@@ -149,13 +149,11 @@
     .null-logo { filter: brightness(0); margin-left: -6px; }
     .null-range { display: flex; align-items: center; justify-content: center; gap: 3%; }
     .null-range figure { margin: 0; width: 31%; max-width: 144px; text-align: center; }
-    .null-range img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgba(0,0,0,.14)); transition: transform .35s ease; }
+    .null-range img { display: block; width: 100%; height: auto; filter: grayscale(1) drop-shadow(0 7px 5px rgba(0,0,0,.14)); transition: transform .35s ease, filter .3s ease; }
+    .work-card[open] .null-range img { filter: grayscale(0) drop-shadow(0 7px 5px rgba(0,0,0,.14)); }
     .null-range figcaption { margin-top: 11px; font-size: clamp(10px, .84vw, 13px); font-weight: 600; letter-spacing: -.025em; color: #464640; }
-    .null-range figcaption::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 5px 1px 0; background: var(--flavor); }
-    .null-range figure:nth-child(1) { --flavor: #c82bde; }
-    .null-range figure:nth-child(2) { --flavor: #f30baf; }
-    .null-range figure:nth-child(3) { --flavor: #8774ee; }
     @media (hover: hover) and (pointer: fine) {
+      .work-card summary:hover .null-range img { filter: grayscale(0) drop-shadow(0 7px 5px rgba(0,0,0,.14)); }
       .null-range figure:hover img { transform: translateY(-5px) rotate(-4deg); }
     }
     .null-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; border-radius: 30px; color: white; background: var(--ink); font-size: 15px; font-weight: 700; transition: background .2s, color .2s; }
@@ -216,7 +214,7 @@
       .about-accordion-item summary { grid-template-columns: 1fr 42px; gap: 8px 14px; padding: 22px 0; align-items: center; }
       .about-accordion-title { grid-column: 1; grid-row: 1; font-size: 27px; }
       .about-accordion-teaser { grid-column: 1; grid-row: 2; max-width: 300px; font-size: 15.5px; line-height: 1.35; }
-      .about-accordion-toggle { grid-column: 2; grid-row: 1 / 3; width: 40px; height: 40px; }
+      .about-accordion-toggle { grid-area: 1 / 1; width: 40px; height: 40px; }
       .about-accordion-content { display: block; padding: 0 0 26px; }
       .about-accordion-copy { max-width: none; }
       .about-accordion-copy p { font-size: 18px; line-height: 1.45; }
@@ -261,7 +259,6 @@
       .mobile-menu { gap: 2px; padding: 5px; }
       .mobile-menu a { width: 44px; height: 44px; }
       .work-card .work-card-logo { max-width: 100% !important; }
-      .null-range figcaption::before { display: none; }
     }
     @media (min-width: 901px) {
       .work-card summary { grid-template-columns: minmax(0,1.15fr) minmax(396px,1fr) 54px; }
@@ -457,6 +454,7 @@
       aboutItems[1].querySelector('.about-accordion-copy').innerHTML = t.whyBody;
 
       document.querySelector('.projects-heading').innerHTML = t.projectsHeading;
+      document.querySelector('#about summary').setAttribute('aria-label', t.aboutMeTitle);
       document.querySelectorAll('.projects-list [data-project]').forEach((card) => {
         const key = card.dataset.project;
         card.querySelector('.work-card-subtitle').textContent = t[key + 'Subtitle'];
