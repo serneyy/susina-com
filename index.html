@@ -53,27 +53,142 @@
     html, body, div, span, p, a, strong, b, em, h1, h2, h3, h4, h5, h6, nav, section, article, footer, button, input, textarea, select { font-family: var(--font) !important; }
     body { padding-bottom: 98px; }
     .desktop-nav { display: none !important; }
-    .mobile-menu { position: fixed; z-index: 1200; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex !important; align-items: center; gap: 6px; padding: 7px; border: 1px solid rgba(11,11,11,.12); border-radius: 24px; background: rgba(250,250,252,.86); box-shadow: 0 18px 50px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.72); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
-    .mobile-menu a { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; color: #161614; transition: background .22s ease, transform .22s ease; }
-    .mobile-menu a { position: relative; }
-    .cursor { top: -50px; left: -50px; }
-    .mobile-menu { max-width: calc(100vw - 20px); bottom: max(20px,env(safe-area-inset-bottom)); }
-    .mobile-menu .language-toggle { flex-shrink: 0; }
-    .mobile-menu a:focus-visible, .language-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-    .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
-    @media (pointer: fine) and (hover: hover) {
+    .mobile-menu {
+      --slot: clamp(44px, 13.35vw, 58px);
+      --tab-height: 46px;
+      --pad-glass: 5px;
+      --selected: 0;
+      --glint: 21%;
+      --tint: rgba(253,253,255,.62);
+      --lens: rgba(171,86,255,.23);
+      --selected-ink: #6214ac;
+      position: fixed;
+      z-index: 1200;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex !important;
+      align-items: center;
+      gap: 0;
+      padding: var(--pad-glass);
+      border: 1px solid rgba(255,255,255,.52);
+      border-radius: 999px;
+      color: #14131a;
+      background-color: var(--tint);
+      background-image: linear-gradient(165deg,rgba(255,255,255,.21),transparent 42%,rgba(255,255,255,.06));
+      -webkit-backdrop-filter: blur(19px) saturate(185%) contrast(1.06);
+      backdrop-filter: blur(19px) saturate(185%) contrast(1.06);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.76), inset 0 -1px 2px rgba(24,16,44,.12),
+                  0 0 0 .5px rgba(17,12,39,.12), 0 4px 10px rgba(24,16,44,.08), 0 14px 36px rgba(24,16,44,.12);
+      transition: background-color .18s ease, color .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-menu.on-dark {
+      --tint: rgba(27,26,34,.56);
+      --lens: rgba(171,86,255,.38);
+      --selected-ink: #f4e3ff;
+      color: white;
+      border-color: rgba(255,255,255,.17);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.24), inset 0 -1px 2px rgba(255,255,255,.12), 0 8px 26px rgba(0,0,0,.24);
+    }
+    /* A single moving lens keeps the selected item aligned with the link slots. */
+    .mobile-menu::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      left: var(--pad-glass);
+      top: var(--pad-glass);
+      width: var(--slot);
+      height: var(--tab-height);
+      border-radius: inherit;
+      background: linear-gradient(135deg,rgba(255,255,255,.36),transparent 48%,rgba(196,133,255,.22)), var(--lens);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(116,35,195,.22), 0 1px 4px rgba(60,12,103,.09);
+      transform: translateX(calc(var(--selected) * 100%)) scale(var(--press,1));
+      transition: transform .42s cubic-bezier(.22,1.15,.36,1), background-color .2s;
+    }
+    @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+      .mobile-menu::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 1.5px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(ellipse 32% 95% at var(--glint) 0%, #fff, transparent),
+                    linear-gradient(133deg, #fff, transparent 26%, transparent 64%, rgba(255,255,255,.9) 86%, transparent);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+      }
+    }
+    .mobile-menu a, .mobile-menu .language-toggle {
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--slot);
+      height: var(--tab-height);
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: inherit;
+      background: transparent;
+      touch-action: manipulation;
+      transition: color .22s ease, transform .2s ease, background-color .2s ease;
+    }
+    .mobile-menu a.active { color: var(--selected-ink); background: transparent; }
+    .mobile-menu a svg { width: 21px; height: 21px; stroke-width: 1.8; }
+    .mobile-menu a.active svg { stroke-width: 2.15; }
+    .mobile-menu:has(a.active:active) { --press: 1.08; }
+    .mobile-menu a:active, .mobile-menu .language-toggle:active { transform: scale(.9); }
+    .mobile-menu .language-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      width: clamp(55px,15vw,66px);
+      padding: 0;
+      border: none;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .025em;
+      cursor: pointer;
+    }
+    .language-toggle::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      width: 1px;
+      height: 38%;
+      background: currentColor;
+      opacity: .16;
+    }
+    .language-toggle .lang-option { opacity: .56; transition: opacity .2s ease; }
+    .language-toggle .lang-option.active { opacity: 1; }
+    .language-toggle .lang-divider { opacity: .34; }
+    .mobile-menu a:focus-visible, .mobile-menu .language-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    @media (min-width: 601px) {
+      .mobile-menu { --slot: 60px; --tab-height: 50px; --pad-glass: 6px; }
+      .mobile-menu a svg { width: 22px; height: 22px; }
+    }
+    @media (max-width: 360px) {
+      .mobile-menu { --tab-height: 44px; }
+      .mobile-menu .language-toggle { gap: 3px; font-size: 9px; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mobile-menu a:not(.active):hover, .mobile-menu .language-toggle:hover { background-color: rgba(142,138,169,.16); }
       .mobile-menu a::after { content: attr(aria-label); position: absolute; bottom: calc(100% + 15px); left: 50%; color: white; background: var(--ink); padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; transform: translate(-50%,5px); opacity: 0; transition: opacity .16s, transform .16s; pointer-events: none; }
       .mobile-menu a:is(:hover,:focus-visible)::after { opacity: 1; transform: translate(-50%,0); }
     }
-    .mobile-menu a.active { background: var(--accent); }
-    .mobile-menu a:active { transform: scale(.94); }
-    .language-toggle { width: 68px; height: 52px; padding: 0; border: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(11,11,11,.055); color: #161614; cursor: pointer; font-size: 10px; line-height: 1; font-weight: 700; letter-spacing: .05em; transition: background .22s ease, transform .22s ease; }
-    .language-toggle:hover { background: rgba(11,11,11,.1); }
-    .language-toggle:active { transform: scale(.94); }
-    .language-toggle .lang-option { opacity: .32; transition: opacity .2s ease; }
-    .language-toggle .lang-option.active { opacity: 1; }
-    .language-toggle .lang-divider { opacity: .22; }
-    @media (hover:hover) and (pointer:fine) { .mobile-menu a:not(.active):hover { background: rgba(11,11,11,.07); } }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .mobile-menu { --tint: #fafafe; }
+      .mobile-menu.on-dark { --tint: #25242b; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .mobile-menu { --tint: #fafafe; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .mobile-menu.on-dark { --tint: #25242b; }
+    }
+    .cursor { top: -50px; left: -50px; }
+    .work-card summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: inherit; }
     @media (min-width:1101px) and (hover:hover) and (pointer:fine) { .hero-frame { padding-top: 10px; } .hero { min-height: calc(100svh - 20px); } }
     .hero { background-image: url("https://cdn.shopify.com/s/files/1/0685/9060/0494/files/WhatsApp_Image_2026-08-07_at_14.23.36.jpg?v=1786105667") !important; }
     .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.05) 65%), linear-gradient(0deg, rgba(0,0,0,.71) 0%, rgba(0,0,0,.06) 57%) !important; }
@@ -223,9 +338,6 @@
     .startup-email svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     @media (max-width: 900px) { .work-card summary { grid-template-columns: 1fr 54px; } .work-card-metrics { grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } .work-card-toggle { grid-column: 2; grid-row: 1; } }
     @media (max-width: 600px) {
-      .mobile-menu { gap: 4px; padding: 6px; }
-      .mobile-menu a { width: 46px; height: 46px; border-radius: 15px; }
-      .language-toggle { width: 58px; height: 46px; border-radius: 15px; font-size: 9px; gap: 4px; }
       #about { padding-bottom: 24px; }
       #about .about-copy h2 { font-size: clamp(31px, 8vw, 44px); line-height: 1.04; }
       .hero-socials { display: flex; align-items: center; gap: 10px; }
@@ -279,8 +391,6 @@
       .hero-linkedin, .hero-email, .hero-scroll { width: 46px; height: 46px; }
     }
     @media (max-width: 360px) {
-      .mobile-menu { gap: 2px; padding: 5px; }
-      .mobile-menu a { width: 44px; height: 44px; }
       .work-card .work-card-logo { max-width: 100% !important; }
     }
     @media (min-width: 901px) {
@@ -346,7 +456,7 @@
 <body>
   <div class="cursor" id="cursor"></div>
 
-  <nav class="mobile-menu" aria-label="Site navigation">
+  <nav class="mobile-menu on-dark" aria-label="Site navigation">
     <a href="#top" class="active" aria-current="location" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
     <a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.8 20c.7-4 2.9-6 6.2-6s5.5 2 6.2 6"/></svg></a>
     <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="2"/><path d="M9 6.5V4.7h6v1.8"/><path d="M3.5 11.5h17"/></svg></a>
@@ -575,21 +685,41 @@
     const languageToggle = document.getElementById('languageToggle');
     if (languageToggle) languageToggle.addEventListener('click', () => { const nextLanguage = currentLanguage === 'en' ? 'sk' : 'en'; saveLanguage(nextLanguage); setLanguage(nextLanguage); });
 
-    const menuLinks = [...document.querySelectorAll('.mobile-menu a')];
+    const menu = document.querySelector('.mobile-menu');
+    const menuLinks = [...menu.querySelectorAll('a')];
+    const darkPanels = [...document.querySelectorAll('.hero, [data-project="pouches"], #podcast')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    menu.addEventListener('pointermove', (event) => {
+      if (reducedMotion.matches) return;
+      const rect = menu.getBoundingClientRect();
+      menu.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
+    });
+    menu.addEventListener('pointerleave', () => menu.style.removeProperty('--glint'));
     const sections = ['top','about','projects','podcast','contact'].map((id) => document.getElementById(id)).filter(Boolean);
     const setActiveMenu = () => {
       let current = 'top';
       const marker = window.scrollY + window.innerHeight * .42;
       sections.forEach((section) => { if (section.offsetTop <= marker) current = section.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = 'contact';
-      menuLinks.forEach((link) => {
+      const dock = menu.getBoundingClientRect();
+      const midpoint = dock.top + dock.height / 2;
+      const dark = darkPanels.some(panel => {
+        const rect = panel.getBoundingClientRect();
+        return rect.top <= midpoint && midpoint < rect.bottom;
+      });
+      menu.classList.toggle('on-dark', dark);
+      menuLinks.forEach((link, index) => {
         const active = link.hash === '#' + current;
         if (link.classList.contains('active') === active) return;
         link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'location');
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+          menu.style.setProperty('--selected', index);
+        }
         else link.removeAttribute('aria-current');
       });
     };
+    document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', setActiveMenu));
     window.addEventListener('scroll', setActiveMenu, { passive: true });
     window.addEventListener('resize', setActiveMenu);
     setActiveMenu();
