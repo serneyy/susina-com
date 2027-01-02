@@ -256,12 +256,12 @@
     #about .about-layout { display: block; transition: opacity .16s ease; }
     #about.behind-dock:not(:focus-within) .about-layout { opacity: 0; transition: none; }
     #about .about-copy h2 { max-width: 1280px; margin: 0 auto; font-size: clamp(38px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -.05em; font-weight: 400; text-align: center; }
-    .revenue-highlight, .startup-heading strong {
+    .revenue-highlight, .startup-heading strong, .reflection h2 strong {
       position: relative;
       display: inline-block;
       white-space: nowrap;
     }
-    .revenue-highlight::after, .startup-heading strong::after {
+    .revenue-highlight::after, .startup-heading strong::after, .reflection h2 strong::after {
       content: "";
       position: absolute;
       left: 0;
@@ -486,6 +486,49 @@
     @media (prefers-reduced-motion: reduce) {
       .hero h1 b, .hero-description { animation: none; opacity: 1; transform: none; }
     }
+    .projects-list { padding-bottom: clamp(62px, 7.5vw, 116px); }
+    .reflection {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+      gap: clamp(44px, 6vw, 104px);
+      max-width: 1280px;
+      padding-bottom: clamp(72px, 8vw, 120px);
+    }
+    .reflection h2 {
+      margin: 0;
+      font-size: clamp(48px, 5.7vw, 86px);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -.06em;
+      text-wrap: balance;
+    }
+    .reflection-copy {
+      color: #333337;
+      font-size: var(--copy-size);
+      line-height: 1.48;
+      letter-spacing: -.03em;
+      text-wrap: pretty;
+    }
+    .reflection-copy p + p { margin-top: .95em; }
+    .reflection-copy strong { color: var(--ink); }
+    .reflection-copy p:last-child {
+      padding-left: .95em;
+      border-left: 3px solid var(--accent);
+    }
+    @media (max-width: 900px) {
+      .reflection {
+        max-width: 600px;
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .reflection h2 {
+        font-size: clamp(35px, 10vw, 52px);
+        text-align: center;
+        max-width: 11em;
+        margin-inline: auto;
+      }
+      .reflection-copy { padding-inline: 5px; }
+    }
   </style>
 </head>
 <body>
@@ -582,6 +625,18 @@
       <article class="work-card work-card-simple matchly"><div class="work-card-main"><img class="work-card-logo matchly-logo" src="https://cdn.shopify.com/s/files/1/0685/9060/0494/files/16051290-e670-44ed-a4e2-4260566c9065.png?v=1786107933" alt="Matchly" /></div><span class="status-pill">In progress</span></article>
     </section>
 
+    <section class="reflection shell reveal" id="success" aria-labelledby="success-title">
+      <h2 id="success-title">What does <strong>success</strong> mean to me?</h2>
+      <div class="reflection-copy">
+        <p>I’ve never dreamed of expensive cars or a life of luxury. Of course I want to be financially secure, but money alone has never motivated me as much as the thought that <strong>one day I could build something really big.</strong></p>
+        <p>I’ve always had to be making something, ever since I was a kid. I can still spend a whole day at my computer just because I’ve had an idea and I need to bring it to life.</p>
+        <p>My favourite part is watching something that only existed in my head a few months ago become part of someone else’s everyday life.</p>
+        <p>When I think back to Teenwear, my favourite memories are from the very beginning, when I had no idea how far I could take it.</p>
+        <p>Now I get that same feeling with NULL.</p>
+        <p><strong>And I already know how fondly I’ll look back on these days.</strong></p>
+      </div>
+    </section>
+
     <section class="statement podcast-section" id="podcast"><div class="shell podcast-inner reveal"><h2 class="podcast-heading">Watch the <strong>podcast</strong> with me.</h2><div class="podcast-video"><iframe src="https://www.youtube.com/embed/gZ9pYWdjXY4?si=XSYJ6p_-mCxK0P5w" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div></div></section>
 
     <section class="startup-section" id="contact"><div class="shell startup-inner reveal"><h2 class="startup-heading">Building something of your own? <strong>I’d love to help.</strong></h2><div class="startup-note"><p>I enjoy getting involved in new projects early and helping founders solve problems I’ve faced in my own business.</p><p>If you’re working on a tech startup, a brand or an online store and think I could help, <strong>get in touch.</strong></p><p>I’m open to advising, collaborating or building something new together.</p></div><div class="startup-tags" aria-label="Areas I can help with"><span class="startup-tag">Product & UX</span><span class="startup-tag">Growth</span><span class="startup-tag">AI & Automation</span><span class="startup-tag">Ecommerce</span><span class="startup-tag">Brand & Systems</span></div><div class="startup-contact"><a class="startup-linkedin interactive" href="https://www.linkedin.com/in/daniel-susina/" target="_blank" rel="noreferrer" aria-label="Daniel Susina on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.7H3.4V19h3.1V8.7Zm.2-3.2C6.7 4.5 6 3.8 4.9 3.8S3 4.5 3 5.5s.8 1.8 1.9 1.8 1.8-.8 1.8-1.8ZM20.9 13.1c0-3.1-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.7h-3.1V19h3.1v-5.1c0-1.3.3-2.7 2-2.7s1.8 1.6 1.8 2.8v5h3.1l.2-5.9Z"/></svg></a><a class="startup-email interactive" href="mailto:daniel@teenwear.eu"><span>daniel@teenwear.eu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg></a></div></div></section>
@@ -616,6 +671,15 @@
 
     const translations = {
       en: {
+        reflection: [
+          "What does <strong>success</strong> mean to me?",
+          "I’ve never dreamed of expensive cars or a life of luxury. Of course I want to be financially secure, but money alone has never motivated me as much as the thought that <strong>one day I could build something really big.</strong>",
+          "I’ve always had to be making something, ever since I was a kid. I can still spend a whole day at my computer just because I’ve had an idea and I need to bring it to life.",
+          "My favourite part is watching something that only existed in my head a few months ago become part of someone else’s everyday life.",
+          "When I think back to Teenwear, my favourite memories are from the very beginning, when I had no idea how far I could take it.",
+          "Now I get that same feeling with NULL.",
+          "<strong>And I already know how fondly I’ll look back on these days.</strong>"
+        ],
         title: 'Daniel Susina | Founder of NULL Pouches & Teenwear', heroTitle: '<span><b>Hi, I’m</b></span><span><b>Daniel</b></span>', heroDescription: "At 18, I founded <strong>Teenwear</strong>, an international fashion brand. Today I’m building <strong>NULL</strong>, a brand of nicotine-free functional pouches.", heroMeta: 'Founder of NULL Pouches & Teenwear',
         aboutHeading: "My projects have generated over <strong class=\"revenue-highlight\">€1,000,000</strong> in total revenue.",
         aboutMeTitle: 'About me', aboutMeTeaser: 'I started building websites at 12.', aboutMeBody: "<p>I was 12 when I built my first website. I loved that I could come up with an idea, build it and have it ready for anyone in the world to use a few hours later.</p><p>Soon I was building websites for my first clients. At 18, I decided to try something of my own and founded <strong>Teenwear</strong>.</p><p>What started as a small online store grew into an international business with customers in dozens of countries. Along the way I learned about marketing, software development, logistics, finance and running a company.</p><p>After four years, I closed Teenwear. Today I’m building <strong>NULL</strong> alongside my university studies. This time I’m involved in developing the product from the start, from the first samples and formulations to the packaging design.</p><p>What I love most about building a business is the same thing that excited me at 12. <strong>Turning an idea of my own into something people actually use.</strong></p>",
@@ -629,6 +693,15 @@
         matchlyStatus: 'In progress', podcastHeading: "Watch the <strong>podcast</strong> with me.", startupHeading: "Building something of your own? <strong>I’d love to help.</strong>", startupNote: "<p>I enjoy getting involved in new projects early and helping founders solve problems I’ve faced in my own business.</p><p>If you’re working on a tech startup, a brand or an online store and think I could help, <strong>get in touch.</strong></p><p>I’m open to advising, collaborating or building something new together.</p>", tags: ['Product & UX','Growth','AI & Automation','Ecommerce','Brand & Systems'], nav: ['Home','About','Projects','Podcast','Collab'], languageLabel: 'Switch language to Slovak'
       },
       sk: {
+        reflection: [
+          "Čo pre mňa znamená <strong>úspech?</strong>",
+          "Nikdy som netúžil po drahých autách ani po luxusnom životnom štýle. Samozrejme, chcem byť finančne zabezpečený, ale samotné peniaze ma nikdy nedokázali motivovať natoľko ako predstava, že <strong>raz vybudujem niečo naozaj veľké.</strong>",
+          "Odmalička som mal potrebu stále niečo vytvárať. Dodnes dokážem presedieť celý deň za počítačom len preto, že som dostal nejaký nápad a jednoducho ho potrebujem zrealizovať.",
+          "Najviac ma na tom celom baví sledovať, ako sa z niečoho, čo ešte pred pár mesiacmi existovalo iba v mojej hlave, stáva súčasť života iných ľudí.",
+          "Keď dnes spomínam na Teenwear, najradšej spomínam na jeho začiatky. Na obdobie, keď som ešte vôbec netušil, kam sa s tým dokážem dostať.",
+          "Dnes pri NULL zažívam presne ten istý pocit.",
+          "<strong>A už teraz viem, že raz budem na tieto dni veľmi rád spomínať.</strong>"
+        ],
         title: 'Daniel Susina | Zakladateľ značiek NULL Pouches a Teenwear', heroTitle: '<span><b>Ahoj, som</b></span><span><b>Daniel</b></span>', heroDescription: "V 18 rokoch som založil <strong>Teenwear</strong>, medzinárodnú módnu značku. Dnes budujem <strong>NULL</strong>, značku funkčných vrecúšok bez nikotínu.", heroMeta: 'Zakladateľ značiek NULL Pouches a Teenwear',
         aboutHeading: 'Moje projekty dosiahli celkové tržby vyše <strong class="revenue-highlight">1 000 000 €</strong>.',
         aboutMeTitle: 'Niečo o mne', aboutMeTeaser: 'Začínal som v 12 rokoch programovaním webstránok.', aboutMeBody: "<p>Mal som 12 rokov, keď som vytvoril svoju prvú webstránku. Vtedy ma jednoducho bavilo, že dokážem niečo vymyslieť, vytvoriť a o pár hodín to môže používať ktokoľvek na svete.</p><p>Čoskoro som začal robiť weby pre prvých klientov. V 18 rokoch som sa rozhodol skúsiť niečo vlastné a založil som <strong>Teenwear</strong>.</p><p>Z malého e-shopu sa postupne stal medzinárodný biznis so zákazníkmi v desiatkach krajín. Popri jeho budovaní som sa naučil všetko od marketingu a vývoja softvéru až po logistiku, financie a riadenie firmy.</p><p>Po štyroch rokoch som Teenwear uzavrel. Dnes popri štúdiu na vysokej škole budujem značku <strong>NULL</strong>. Tentokrát som už pri samotnom vzniku produktu, od prvých vzoriek a vývoja zloženia až po dizajn obalov.</p><p>Najviac ma na podnikaní stále baví to isté, čo v dvanástich. <strong>Premeniť vlastný nápad na niečo, čo ľudia skutočne používajú.</strong></p>",
@@ -674,6 +747,10 @@
       document.querySelectorAll('.work-metric').forEach((metric, index) => {
         metric.querySelector('strong').textContent = t.metricValues[index];
         metric.querySelector('span').textContent = t.metrics[index];
+      });
+      document.getElementById('success-title').innerHTML = t.reflection[0];
+      document.querySelectorAll('.reflection-copy p').forEach((p, index) => {
+        p.innerHTML = t.reflection[index + 1];
       });
       document.querySelector('.podcast-heading').innerHTML = t.podcastHeading;
       document.querySelector('.startup-heading').innerHTML = t.startupHeading;
